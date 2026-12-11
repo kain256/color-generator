@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>color generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+    <div class="container">
+        <h1>Color Palette Generator</h1>
+        <button id="generate">
+            <i class="fas fa-sync-alt" title="Generate"></i>
+            Generate Pelette
+        </button>
+        <div class="palette-container">
+            <div class="color-box">
+            <div class="color" style="background-color: #ffc0cb;"></div>
+            <div class="color-info">
+                <span class="hex-value">#FFC0CB</span>
+                <i class="far fa-copy copy-btn" title="copy to clipboard"></i>
+            </div>
+            </div>
+
+            <div class="color-box">
+            <div class="color" style="background-color: #49ea49;"></div>
+            <div class="color-info">
+                <span class="hex-value">#49EA49</span>
+                <i class="far fa-copy copy-btn" title="copy to clipboard"></i>
+            </div>
+            </div>
+
+            <div class="color-box">
+            <div class="color" style="background-color: #ffa500;"></div>
+            <div class="color-info">
+                <span class="hex-value">#FFA500</span>
+                <i class="far fa-copy copy-btn" title="copy to clipboard"></i>
+            </div>
+            </div>
+            
+            <div class="color-box">
+            <div class="color" style="background-color: #ffff00;"></div>
+            <div class="color-info">
+                <span class="hex-value">#FFFF00</span>
+                <i class="far fa-copy copy-btn" title="copy to clipboard"></i>
+            </div>
+            </div>
+            <div class="color-box">
+                <div class="color" style="background-color: #ffff00;"></div>
+                <div class="color-info">
+                    <span class="hex-value">#FFFF00</span>
+                    <i class="far fa-copy copy-btn" title="copy to clipboard"></i>
+                </div>
+            </div>
+            <div class="color-box">
+            <div class="color" style="background-color: #e97720;"></div>
+            <div class="color-info">
+                <span class="hex-value">#BB25D5</span>
+                <i class="far fa-copy copy-btn" title="copy to clipboard"></i>
+            </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        alert("Welcome To the color generator")
+const generateBtn = document.getElementById("generate");
+const paletteContainer = document.querySelector(".palette-container");
+
+generateBtn.addEventListener("click", generatePalette);
+paletteContainer.addEventListener("click", function(e){
+    if(e.target.classList.contains("copy-btn")){
+        const hexValue = e.target.previousElementSibling.textContent
+
+        navigator.clipboard.writeText(hexValue)
+        .then(() => showCopySuccess())
+        .catch((err) => console.log(err))
+    }
+})
+
+function generatePalette(){
+    const colors =[]
+
+    for (let i = 0; i<5; i++){
+        colors.push(generateRandomColor())
+    }
+
+    updatePaletteDisplay(colors)
+}
+
+function generateRandomColor(){
+    const letters = "0123456789ABCDEF"
+    let color = "#";
+
+    for(let i = 0; i<6; i++){
+        color += letters[Math.floor(Math.random() * 16)]
+    }
+    return color
+}
+
+function updatePaletteDisplay(colors){
+    const colorBoxes = document.querySelectorAll(".color-box");
+
+    colorBoxes.forEach((box,index) => {
+        const color = colors[index];
+        const colorDiv = box.querySelector(".color");
+        const hexValue = box.querySelector(".hex-value");
+
+        colorDiv.style.backgroundColor = color;
+        hexValue.textContent = color;
+    })
+}
+function showCopySuccess(element){
+  element.classList.remove("far", "fa-copy");
+  element.classList.add("fas", "fa-check");
+  element.style.color = "#00ffff";
+  
+  setTimeout(() =>{
+    element.classList.remove("fas", "fa-check")
+    element.classList.add("far", "fa-copy")
+    element.style.color = ""
+  }, 1500);
+
+}
+
+generatePalette();
+    </script>
+</body>
+</html>
